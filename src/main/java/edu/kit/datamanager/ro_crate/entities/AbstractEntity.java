@@ -530,7 +530,12 @@ public class AbstractEntity {
          * Instead of {@code "name": "id" }
          * this will add {@code "name" : {"@id": "id"} }
          * 
-         * Does nothing if name or id are null.
+         * Unlike {@code addProperty(key, String)}, which replaces the value,
+         * this method keeps an existing literal and appends a distinct reference.
+         * For example, call {@code addProperty("encodingFormat", "text/plain")}
+         * followed by {@code addIdProperty("encodingFormat", formatUri)} to
+         * build an array containing the literal and an {@code @id} object.
+         * Adding the same reference again leaves the array unchanged.
          *
          * @param name the name of the ID property.
          * @param id the ID.
