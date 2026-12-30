@@ -38,6 +38,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class DataEntityTest {
 
     @Test
+    void encodingFormatCanCombineALiteralAndAReference() {
+        String format = "https://www.commonwl.org/v1.0/Workflow.html";
+        DataEntity file = new DataEntityBuilder()
+                .addType("File")
+                .setId("1st-tool.cwl")
+                .addProperty("encodingFormat", "text/plain")
+                .addIdProperty("encodingFormat", format)
+                .addIdProperty("encodingFormat", format)
+                .build();
+
+        var formats = file.getProperty("encodingFormat");
+        assertEquals(2, formats.size());
+        assertEquals("text/plain", formats.get(0).asText());
+        assertEquals(format, formats.get(1).get("@id").asText());
+    }
+
+    @Test
     void testSerialization() throws IOException {
         ObjectMapper objectMapper = MyObjectMapper.getMapper();
 
